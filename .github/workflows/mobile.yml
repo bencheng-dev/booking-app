@@ -1,0 +1,91 @@
+# Mobile CI: formatting, generated code, static analysis, tests, and an Android build.
+name: Mobile
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mobile/**"
+      - ".github/workflows/mobile.yml"
+  pull_request:
+    paths:
+      - "mobile/**"
+      - ".github/workflows/mobile.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Same version as local development, so CI results match.
+  FLUTTER_VERSION: "3.50.3"
+
+defaults:
+  run:
+    working-directory: mobile
+    shell: bash
+
+jobs:
+  check:
+    name: Format, analyze, test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Install packages
+        run: flutter pub get
+
+      # Hand-written files only; generated files are checked in the next step.
+      - name: Check formatting
+        run: |
+          files=$(find lib test -name '*.dart' ! -name '*.g.dart' ! -name '*.freezed.dart' ! -path '*/l10n/generated/*')
+          dart format --output=none --set-exit-if-changed $files
+
+      # Generated code is committed so the project builds right after cloning.
+      # This fails if someone changed a model or a translation but forgot to regenerate.
+      - name: Check generated code is up to date
+        run: |
+          flutter gen-l10n
+          dart run build_runner build --delete-conflicting-outputs
+          git diff --exit-code -- lib
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+  android-build:
+    name: Android build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: check # don't spend build minutes if the cheap checks already failed
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Build debug APK
+        run: flutter build apk --debug

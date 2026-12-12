@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "com.portfolio.booking_app"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications and androidx.core 1.19 need API 37 to compile against.
+    // This only affects which Android APIs the code can call; which phones can install the app is minSdk.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
