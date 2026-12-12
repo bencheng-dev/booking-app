@@ -38,8 +38,8 @@ class SettingsPage extends ConsumerWidget {
         ),
         languageOption(l10n.languageSystem, null),
         // Language names are written in their own language on purpose.
-        languageOption('繁體中文', const Locale('zh')),
-        languageOption('日本語', const Locale('ja')),
+        languageOption('繁體中文', traditionalChinese),
+        languageOption('日本語', japanese),
         const Divider(),
         if (user?.role == UserRole.customer)
           ListTile(leading: const Icon(Icons.notifications_outlined), title: Text(l10n.reminderInfo)),

@@ -35,9 +35,7 @@ class _ReschedulePageState extends ConsumerState<ReschedulePage> {
     try {
       final moved = await ref.read(bookingRepositoryProvider).reschedule(widget.bookingId, slot.startAt);
       await ref.read(reminderSchedulerProvider).schedule(moved, reminderTextFor(l10n, formats, moved));
-      ref.invalidate(bookingDetailProvider(widget.bookingId));
-      ref.invalidate(myBookingsProvider);
-      ref.invalidate(availabilityProvider);
+      refreshAfterBookingChange(ref, bookingId: widget.bookingId);
       if (!mounted) return;
       showMessage(context, l10n.rescheduleSuccess);
       context.go('${Routes.bookings}/${widget.bookingId}');

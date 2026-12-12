@@ -21,23 +21,11 @@ class ClosedDatesPage extends ConsumerWidget {
     );
     if (date == null || !context.mounted) return;
 
-    final reason = TextEditingController();
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(Formats.of(context).date(date)),
-        content: TextField(controller: reason, maxLength: 100, decoration: InputDecoration(labelText: l10n.reasonLabel)),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(l10n.save)),
-        ],
-      ),
-    );
-    final text = reason.text.trim();
-    reason.dispose();
-    if (confirmed != true) return;
+    // null = the owner backed out; otherwise the (possibly empty) reason.
+    final reason = await showDialog<String>(context: context, builder: (_) => _ReasonDialog(date: date));
+    if (reason == null) return;
     try {
-      await ref.read(ownerRepositoryProvider).addClosedDate(date, text);
+      await ref.read(ownerRepositoryProvider).addClosedDate(date, reason);
       ref.invalidate(closedDatesProvider);
     } on Object catch (e) {
       if (context.mounted) showMessage(context, errorMessage(l10n, e));
@@ -81,6 +69,44 @@ class ClosedDatesPage extends ConsumerWidget {
                   ),
               ]),
       ),
+    );
+  }
+}
+
+/// Owns its text controller, so Flutter disposes it only after the dialog's closing animation has finished.
+/// (Disposing it right after `showDialog` returns crashed the app: the fading-out TextField still used it.)
+class _ReasonDialog extends StatefulWidget {
+  const _ReasonDialog({required this.date});
+
+  final DateTime date;
+
+  @override
+  State<_ReasonDialog> createState() => _ReasonDialogState();
+}
+
+class _ReasonDialogState extends State<_ReasonDialog> {
+  final _reason = TextEditingController();
+
+  @override
+  void dispose() {
+    _reason.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(Formats.of(context).date(widget.date)),
+      content: TextField(
+        controller: _reason,
+        maxLength: 100,
+        decoration: InputDecoration(labelText: l10n.reasonLabel),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
+        FilledButton(onPressed: () => Navigator.pop(context, _reason.text.trim()), child: Text(l10n.save)),
+      ],
     );
   }
 }

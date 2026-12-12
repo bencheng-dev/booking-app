@@ -73,7 +73,15 @@ void showMessage(BuildContext context, String message) {
     ..showSnackBar(SnackBar(content: Text(message)));
 }
 
-Future<bool> confirmDialog(BuildContext context, {required String title, required String message}) async {
+/// [confirmLabel]/[dismissLabel] default to OK/Cancel. Pass clearer ones when "cancel" would be ambiguous,
+/// e.g. in a "cancel this booking?" dialog.
+Future<bool> confirmDialog(
+  BuildContext context, {
+  required String title,
+  required String message,
+  String? confirmLabel,
+  String? dismissLabel,
+}) async {
   final l10n = context.l10n;
   final result = await showDialog<bool>(
     context: context,
@@ -81,8 +89,8 @@ Future<bool> confirmDialog(BuildContext context, {required String title, require
       title: Text(title),
       content: Text(message),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
-        FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(l10n.confirm)),
+        TextButton(onPressed: () => Navigator.pop(context, false), child: Text(dismissLabel ?? l10n.cancel)),
+        FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(confirmLabel ?? l10n.confirm)),
       ],
     ),
   );

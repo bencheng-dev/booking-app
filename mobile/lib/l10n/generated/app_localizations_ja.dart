@@ -192,7 +192,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get upcoming => '今後の予約';
 
   @override
-  String get past => '過去の予約';
+  String get past => '履歴';
 
   @override
   String get noUpcomingBookings => '予約はありません';
@@ -343,4 +343,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String reminderBody(String shop, String time) {
     return '$shop のご予約は $time に始まります';
   }
+
+  @override
+  String get keepBooking => '予約を残す';
+
+  @override
+  String get confirmCancelBooking => 'キャンセルする';
 }

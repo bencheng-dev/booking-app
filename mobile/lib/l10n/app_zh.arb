@@ -7,7 +7,6 @@
   "save": "儲存",
   "delete": "刪除",
   "back": "返回",
-
   "errorNetwork": "無法連線到伺服器，請確認網路後再試一次。",
   "errorUnknown": "發生未預期的錯誤，請稍後再試。",
   "errorValidation": "輸入的資料有誤，請檢查後再試一次。",
@@ -25,7 +24,6 @@
   "errorSlotAlreadyBooked": "這個時段剛剛被其他人預約了，請選擇其他時段。",
   "errorBookingNotModifiable": "這筆預約已經無法變更。",
   "errorConcurrentModification": "這筆資料剛剛被更新了，請重新整理後再試一次。",
-
   "loginTitle": "登入",
   "registerTitle": "註冊",
   "email": "Email",
@@ -42,13 +40,11 @@
   "validationEmail": "請輸入正確的 Email",
   "validationPasswordLength": "密碼至少需要 8 個字元",
   "demoAccountsHint": "Demo 帳號（密碼都是 password123）\n顧客：customer@example.com\n店家：owner1@example.com",
-
   "navShops": "店家",
   "navBookings": "我的預約",
   "navSettings": "設定",
   "navOwnerBookings": "預約管理",
   "navOwnerShop": "我的店家",
-
   "searchHint": "搜尋店名或地址",
   "noShops": "沒有符合的店家",
   "businessHours": "營業時間",
@@ -62,20 +58,25 @@
   "bookingConfirmMessage": "{shop}\n{dateTime}",
   "@bookingConfirmMessage": {
     "placeholders": {
-      "shop": {"type": "String"},
-      "dateTime": {"type": "String"}
+      "shop": {
+        "type": "String"
+      },
+      "dateTime": {
+        "type": "String"
+      }
     }
   },
   "bookingSuccess": "預約成功！",
   "shopLocalTimeNote": "時間為店家當地時間（{timezone}）",
   "@shopLocalTimeNote": {
     "placeholders": {
-      "timezone": {"type": "String"}
+      "timezone": {
+        "type": "String"
+      }
     }
   },
-
   "upcoming": "即將到來",
-  "past": "過去",
+  "past": "歷史紀錄",
   "noUpcomingBookings": "目前沒有預約",
   "noPastBookings": "沒有過去的預約",
   "statusConfirmed": "已預約",
@@ -91,14 +92,15 @@
   "rescheduleButton": "改到這個時段",
   "rescheduleSuccess": "已完成改期",
   "currentBooking": "目前的預約",
-
   "ownerBookingsTitle": "預約管理",
   "noBookingsOnDate": "這一天沒有預約",
   "customerLabel": "顧客",
   "ownerCancelConfirm": "確定要取消 {customer} 的預約嗎？",
   "@ownerCancelConfirm": {
     "placeholders": {
-      "customer": {"type": "String"}
+      "customer": {
+        "type": "String"
+      }
     }
   },
   "createShopPrompt": "你還沒有建立店家。建立後顧客就能看到並預約你的店。",
@@ -115,7 +117,9 @@
   "minutes": "{count} 分鐘",
   "@minutes": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "shopSaved": "已儲存店家資料",
@@ -128,7 +132,6 @@
   "addClosedDate": "新增公休日",
   "reasonLabel": "原因（選填）",
   "noClosedDates": "沒有設定公休日",
-
   "settingsTitle": "設定",
   "language": "語言",
   "languageSystem": "跟隨系統",
@@ -138,8 +141,14 @@
   "reminderBody": "{shop} 的預約將在 {time} 開始",
   "@reminderBody": {
     "placeholders": {
-      "shop": {"type": "String"},
-      "time": {"type": "String"}
+      "shop": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
     }
-  }
+  },
+  "keepBooking": "保留預約",
+  "confirmCancelBooking": "確定取消"
 }

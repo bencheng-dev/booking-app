@@ -192,7 +192,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get upcoming => '即將到來';
 
   @override
-  String get past => '過去';
+  String get past => '歷史紀錄';
 
   @override
   String get noUpcomingBookings => '目前沒有預約';
@@ -343,4 +343,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String reminderBody(String shop, String time) {
     return '$shop 的預約將在 $time 開始';
   }
+
+  @override
+  String get keepBooking => '保留預約';
+
+  @override
+  String get confirmCancelBooking => '確定取消';
 }

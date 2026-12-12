@@ -113,7 +113,7 @@ class _ShopFormState extends ConsumerState<ShopForm> {
 
     return Form(
       key: _formKey,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 12, children: [
         TextFormField(controller: _name, decoration: deco(l10n.shopName), maxLength: 100, validator: required),
         TextFormField(controller: _description, decoration: deco(l10n.shopDescription), maxLength: 1000, maxLines: 3),
         TextFormField(controller: _address, decoration: deco(l10n.shopAddress), maxLength: 200, validator: required),
@@ -133,14 +133,13 @@ class _ShopFormState extends ConsumerState<ShopForm> {
           ],
           onChanged: (v) => setState(() => _timezone = v!),
         ),
-        const SizedBox(height: 16),
         DropdownButtonFormField<int>(
           initialValue: _slotMinutes,
           decoration: deco(l10n.slotLength),
           items: [for (final m in slotLengths) DropdownMenuItem(value: m, child: Text(l10n.minutes(m)))],
           onChanged: (v) => setState(() => _slotMinutes = v!),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 8),
         FilledButton(onPressed: _saving ? null : _save, child: Text(l10n.save)),
       ]),
     );

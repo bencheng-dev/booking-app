@@ -19,7 +19,7 @@ Future<void> pumpApp(
   WidgetTester tester,
   Widget child, {
   List<Override> overrides = const [],
-  Locale locale = const Locale('zh'),
+  Locale locale = traditionalChinese,
 }) async {
   // A tall window so long forms fit without scrolling.
   tester.view.physicalSize = const Size(800, 2400);
@@ -33,7 +33,7 @@ Future<void> pumpApp(
     retry: (_, _) => null, // fail immediately in tests instead of retrying
     child: MaterialApp(
       locale: locale,
-      supportedLocales: AppLocalizations.supportedLocales,
+      supportedLocales: appSupportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       home: child,
     ),

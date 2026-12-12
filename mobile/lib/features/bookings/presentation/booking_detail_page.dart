@@ -25,13 +25,17 @@ class _BookingDetailPageState extends ConsumerState<BookingDetailPage> {
 
   Future<void> _cancel() async {
     final l10n = context.l10n;
-    if (!await confirmDialog(context, title: l10n.cancelBooking, message: l10n.cancelBookingConfirm)) return;
+    final ok = await confirmDialog(context,
+        title: l10n.cancelBooking,
+        message: l10n.cancelBookingConfirm,
+        confirmLabel: l10n.confirmCancelBooking,
+        dismissLabel: l10n.keepBooking);
+    if (!ok) return;
     setState(() => _busy = true);
     try {
       await ref.read(bookingRepositoryProvider).cancel(widget.bookingId);
       await ref.read(reminderSchedulerProvider).cancel(widget.bookingId);
-      ref.invalidate(bookingDetailProvider(widget.bookingId));
-      ref.invalidate(myBookingsProvider);
+      refreshAfterBookingChange(ref, bookingId: widget.bookingId);
       if (mounted) showMessage(context, l10n.cancelSuccess);
     } on Object catch (e) {
       if (mounted) showMessage(context, errorMessage(l10n, e));

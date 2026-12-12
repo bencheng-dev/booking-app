@@ -51,9 +51,11 @@ class _ShopDetailPageState extends ConsumerState<ShopDetailPage> {
       final reminders = ref.read(reminderSchedulerProvider);
       await reminders.requestPermission(); // asked now, when the user sees why
       await reminders.schedule(booking, reminderTextFor(l10n, formats, booking));
-      ref.invalidate(availabilityProvider);
-      ref.invalidate(myBookingsProvider);
+      refreshAfterBookingChange(ref);
       if (!mounted) return;
+      // This page stays alive in the Shops tab, so clear it for the next booking.
+      setState(() => _selected = null);
+      _note.clear();
       showMessage(context, l10n.bookingSuccess);
       context.go('${Routes.bookings}/${booking.id}');
     } on ApiException catch (e) {

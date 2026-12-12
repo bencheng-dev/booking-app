@@ -78,7 +78,10 @@ class _DayBookingsState extends ConsumerState<_DayBookings> {
   Future<void> _cancel(Booking booking) async {
     final l10n = context.l10n;
     final ok = await confirmDialog(context,
-        title: l10n.cancelBooking, message: l10n.ownerCancelConfirm(booking.customerName));
+        title: l10n.cancelBooking,
+        message: l10n.ownerCancelConfirm(booking.customerName),
+        confirmLabel: l10n.confirmCancelBooking,
+        dismissLabel: l10n.keepBooking);
     if (!ok) return;
     try {
       await ref.read(ownerRepositoryProvider).cancelBooking(booking.id);

@@ -452,7 +452,7 @@ abstract class AppLocalizations {
   /// No description provided for @past.
   ///
   /// In zh, this message translates to:
-  /// **'過去'**
+  /// **'歷史紀錄'**
   String get past;
 
   /// No description provided for @noUpcomingBookings.
@@ -742,6 +742,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'{shop} 的預約將在 {time} 開始'**
   String reminderBody(String shop, String time);
+
+  /// No description provided for @keepBooking.
+  ///
+  /// In zh, this message translates to:
+  /// **'保留預約'**
+  String get keepBooking;
+
+  /// No description provided for @confirmCancelBooking.
+  ///
+  /// In zh, this message translates to:
+  /// **'確定取消'**
+  String get confirmCancelBooking;
 }
 
 class _AppLocalizationsDelegate
