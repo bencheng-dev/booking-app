@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: booking-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/booking}
+    username: ${DB_USERNAME:booking}
+    password: ${DB_PASSWORD:booking}
+  jpa:
+    # Don't keep the DB session open while the JSON is written; all loading happens in services.
+    open-in-view: false
+    hibernate:
+      # Flyway owns the schema. Hibernate only checks that entities match it.
+      ddl-auto: validate
+  flyway:
+    locations: classpath:db/migration
+
+app:
+  jwt:
+    issuer: booking-backend
+    # Dev-only default. Real deployments must set JWT_SECRET (at least 32 bytes).
+    secret: ${JWT_SECRET:dev-only-secret-please-change-me-0123456789}
+    access-token-ttl: 15m
+    refresh-token-ttl: 14d
+  booking:
+    max-days-ahead: 60
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+---
+# "demo" profile: also load fictional demo shops and accounts.
+spring:
+  config:
+    activate:
+      on-profile: demo
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed
