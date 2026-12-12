@@ -40,7 +40,9 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       _error = null;
     });
     try {
-      await ref.read(authControllerProvider.notifier).register(
+      await ref
+          .read(authControllerProvider.notifier)
+          .register(
             email: _email.text,
             password: _password.text,
             displayName: _name.text,
@@ -65,51 +67,58 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           padding: const EdgeInsets.all(24),
           child: Form(
             key: _formKey,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text(l10n.accountType, style: Theme.of(context).textTheme.labelLarge),
-              const SizedBox(height: 8),
-              SegmentedButton<UserRole>(
-                segments: [
-                  ButtonSegment(value: UserRole.customer, label: Text(l10n.roleCustomer), icon: const Icon(Icons.person)),
-                  ButtonSegment(value: UserRole.owner, label: Text(l10n.roleOwner), icon: const Icon(Icons.store)),
-                ],
-                selected: {_role},
-                onSelectionChanged: (s) => setState(() => _role = s.first),
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _name,
-                decoration: InputDecoration(labelText: l10n.displayName, border: const OutlineInputBorder()),
-                maxLength: 50,
-                validator: v.required,
-              ),
-              const SizedBox(height: 8),
-              TextFormField(
-                controller: _email,
-                decoration: InputDecoration(labelText: l10n.email, border: const OutlineInputBorder()),
-                keyboardType: TextInputType.emailAddress,
-                validator: v.email,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _password,
-                decoration: InputDecoration(labelText: l10n.password, border: const OutlineInputBorder()),
-                obscureText: true,
-                validator: v.newPassword,
-              ),
-              if (_error != null) ...[
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l10n.accountType, style: Theme.of(context).textTheme.labelLarge),
+                const SizedBox(height: 8),
+                SegmentedButton<UserRole>(
+                  segments: [
+                    ButtonSegment(
+                      value: UserRole.customer,
+                      label: Text(l10n.roleCustomer),
+                      icon: const Icon(Icons.person),
+                    ),
+                    ButtonSegment(value: UserRole.owner, label: Text(l10n.roleOwner), icon: const Icon(Icons.store)),
+                  ],
+                  selected: {_role},
+                  onSelectionChanged: (s) => setState(() => _role = s.first),
+                ),
                 const SizedBox(height: 16),
-                Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                TextFormField(
+                  controller: _name,
+                  decoration: InputDecoration(labelText: l10n.displayName, border: const OutlineInputBorder()),
+                  maxLength: 50,
+                  validator: v.required,
+                ),
+                const SizedBox(height: 8),
+                TextFormField(
+                  controller: _email,
+                  decoration: InputDecoration(labelText: l10n.email, border: const OutlineInputBorder()),
+                  keyboardType: TextInputType.emailAddress,
+                  validator: v.email,
+                ),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _password,
+                  decoration: InputDecoration(labelText: l10n.password, border: const OutlineInputBorder()),
+                  obscureText: true,
+                  validator: v.newPassword,
+                ),
+                if (_error != null) ...[
+                  const SizedBox(height: 16),
+                  Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                ],
+                const SizedBox(height: 24),
+                FilledButton(
+                  onPressed: _submitting ? null : _submit,
+                  child: _submitting
+                      ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                      : Text(l10n.registerButton),
+                ),
+                TextButton(onPressed: () => context.go(Routes.login), child: Text(l10n.goToLogin)),
               ],
-              const SizedBox(height: 24),
-              FilledButton(
-                onPressed: _submitting ? null : _submit,
-                child: _submitting
-                    ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                    : Text(l10n.registerButton),
-              ),
-              TextButton(onPressed: () => context.go(Routes.login), child: Text(l10n.goToLogin)),
-            ]),
+            ),
           ),
         ),
       ),

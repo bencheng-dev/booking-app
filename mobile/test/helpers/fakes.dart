@@ -55,19 +55,18 @@ Booking booking({
   String end = '2026-12-15T11:00:00+08:00',
   BookingStatus status = BookingStatus.confirmed,
   String shopName = '森日咖啡',
-}) =>
-    Booking(
-      id: id,
-      shopId: 1,
-      shopName: shopName,
-      shopTimezone: 'Asia/Taipei',
-      customerId: 1,
-      customerName: '王小明',
-      startAt: ShopDateTime.parse(start),
-      endAt: ShopDateTime.parse(end),
-      status: status,
-      note: '',
-    );
+}) => Booking(
+  id: id,
+  shopId: 1,
+  shopName: shopName,
+  shopTimezone: 'Asia/Taipei',
+  customerId: 1,
+  customerName: '王小明',
+  startAt: ShopDateTime.parse(start),
+  endAt: ShopDateTime.parse(end),
+  status: status,
+  note: '',
+);
 
 Slot slot(String start, String end, {bool available = true}) =>
     Slot(startAt: ShopDateTime.parse(start), endAt: ShopDateTime.parse(end), available: available);

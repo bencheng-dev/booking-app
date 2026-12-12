@@ -14,15 +14,29 @@ class FakeServer implements HttpClientAdapter {
   final requests = <String>[];
 
   @override
-  Future<ResponseBody> fetch(RequestOptions options, Stream<Uint8List>? requestStream, Future<void>? cancelFuture) async {
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
     final auth = options.headers['Authorization'] as String?;
     requests.add('${options.path} $auth');
     if (auth != 'Bearer access-2') {
-      return ResponseBody.fromString(jsonEncode({'status': 401, 'code': 'UNAUTHORIZED'}), 401,
-          headers: {Headers.contentTypeHeader: ['application/json']});
+      return ResponseBody.fromString(
+        jsonEncode({'status': 401, 'code': 'UNAUTHORIZED'}),
+        401,
+        headers: {
+          Headers.contentTypeHeader: ['application/json'],
+        },
+      );
     }
-    return ResponseBody.fromString(jsonEncode({'ok': true}), 200,
-        headers: {Headers.contentTypeHeader: ['application/json']});
+    return ResponseBody.fromString(
+      jsonEncode({'ok': true}),
+      200,
+      headers: {
+        Headers.contentTypeHeader: ['application/json'],
+      },
+    );
   }
 
   @override
@@ -84,7 +98,8 @@ void main() {
       ..clear()
       ..add(AuthInterceptor(dio: dio, session: manager));
 
-    final error = await guardApi(() => dio.get<void>('/api/v1/me')).then<Object?>((_) => null, onError: (Object e) => e);
+    final error = await guardApi(() => dio.get<void>('/api/v1/me'))
+        .then<Object?>((_) => null, onError: (Object e) => e);
 
     expect(error, isA<ApiException>().having((e) => e.statusCode, 'status', 401));
     expect(manager.current, isNull);

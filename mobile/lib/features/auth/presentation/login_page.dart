@@ -55,45 +55,48 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           padding: const EdgeInsets.all(24),
           child: Form(
             key: _formKey,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              TextFormField(
-                key: const Key('login-email'),
-                controller: _email,
-                decoration: InputDecoration(labelText: l10n.email, border: const OutlineInputBorder()),
-                keyboardType: TextInputType.emailAddress,
-                autofillHints: const [AutofillHints.email],
-                validator: v.email,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                key: const Key('login-password'),
-                controller: _password,
-                decoration: InputDecoration(labelText: l10n.password, border: const OutlineInputBorder()),
-                obscureText: true,
-                validator: v.required,
-                onFieldSubmitted: (_) => _submit(),
-              ),
-              if (_error != null) ...[
-                const SizedBox(height: 16),
-                Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
-              ],
-              const SizedBox(height: 24),
-              FilledButton(
-                key: const Key('login-submit'),
-                onPressed: _submitting ? null : _submit,
-                child: _submitting
-                    ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                    : Text(l10n.loginButton),
-              ),
-              TextButton(onPressed: () => context.go(Routes.register), child: Text(l10n.goToRegister)),
-              const SizedBox(height: 24),
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Text(l10n.demoAccountsHint, style: Theme.of(context).textTheme.bodySmall),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextFormField(
+                  key: const Key('login-email'),
+                  controller: _email,
+                  decoration: InputDecoration(labelText: l10n.email, border: const OutlineInputBorder()),
+                  keyboardType: TextInputType.emailAddress,
+                  autofillHints: const [AutofillHints.email],
+                  validator: v.email,
                 ),
-              ),
-            ]),
+                const SizedBox(height: 16),
+                TextFormField(
+                  key: const Key('login-password'),
+                  controller: _password,
+                  decoration: InputDecoration(labelText: l10n.password, border: const OutlineInputBorder()),
+                  obscureText: true,
+                  validator: v.required,
+                  onFieldSubmitted: (_) => _submit(),
+                ),
+                if (_error != null) ...[
+                  const SizedBox(height: 16),
+                  Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                ],
+                const SizedBox(height: 24),
+                FilledButton(
+                  key: const Key('login-submit'),
+                  onPressed: _submitting ? null : _submit,
+                  child: _submitting
+                      ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                      : Text(l10n.loginButton),
+                ),
+                TextButton(onPressed: () => context.go(Routes.register), child: Text(l10n.goToRegister)),
+                const SizedBox(height: 24),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Text(l10n.demoAccountsHint, style: Theme.of(context).textTheme.bodySmall),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

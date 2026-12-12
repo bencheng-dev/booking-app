@@ -9,8 +9,11 @@ void main() {
   const loading = AsyncLoading<AuthSession?>();
   const loggedOut = AsyncData<AuthSession?>(null);
   final customer = AsyncData<AuthSession?>(session());
-  final owner = AsyncData<AuthSession?>(session(
-      user: const User(id: 2, email: 'o@example.com', displayName: 'O', role: UserRole.owner, locale: 'ja')));
+  final owner = AsyncData<AuthSession?>(
+    session(
+      user: const User(id: 2, email: 'o@example.com', displayName: 'O', role: UserRole.owner, locale: 'ja'),
+    ),
+  );
 
   test('shows the splash screen while the saved session is being read', () {
     expect(redirectFor(loading, '/shops'), '/splash');

@@ -29,78 +29,93 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: authChanged,
     redirect: (context, state) => redirectFor(ref.read(authControllerProvider), state.matchedLocation),
     routes: [
-      GoRoute(path: Routes.splash, builder: (_, _) => const Scaffold(body: Center(child: CircularProgressIndicator()))),
+      GoRoute(
+        path: Routes.splash,
+        builder: (_, _) => const Scaffold(body: Center(child: CircularProgressIndicator())),
+      ),
       GoRoute(path: Routes.login, builder: (_, _) => const LoginPage()),
       GoRoute(path: Routes.register, builder: (_, _) => const RegisterPage()),
 
       // Customer area: three tabs, each keeping its own navigation stack.
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => _TabScaffold(shell: shell, tabs: [
-          (Icons.storefront_outlined, context.l10n.navShops),
-          (Icons.event_note_outlined, context.l10n.navBookings),
-          (Icons.settings_outlined, context.l10n.navSettings),
-        ]),
+        builder: (context, state, shell) => _TabScaffold(
+          shell: shell,
+          tabs: [
+            (Icons.storefront_outlined, context.l10n.navShops),
+            (Icons.event_note_outlined, context.l10n.navBookings),
+            (Icons.settings_outlined, context.l10n.navSettings),
+          ],
+        ),
         branches: [
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: Routes.shops,
-              builder: (_, _) => const ShopListPage(),
-              routes: [
-                GoRoute(
-                  path: ':shopId',
-                  builder: (_, state) => ShopDetailPage(shopId: int.parse(state.pathParameters['shopId']!)),
-                ),
-              ],
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: Routes.bookings,
-              builder: (_, _) => const MyBookingsPage(),
-              routes: [
-                GoRoute(
-                  path: ':bookingId',
-                  builder: (_, state) => BookingDetailPage(bookingId: int.parse(state.pathParameters['bookingId']!)),
-                  routes: [
-                    GoRoute(
-                      path: 'reschedule',
-                      builder: (_, state) => ReschedulePage(bookingId: int.parse(state.pathParameters['bookingId']!)),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: Routes.settings, builder: (_, _) => const SettingsPage()),
-          ]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.shops,
+                builder: (_, _) => const ShopListPage(),
+                routes: [
+                  GoRoute(
+                    path: ':shopId',
+                    builder: (_, state) => ShopDetailPage(shopId: int.parse(state.pathParameters['shopId']!)),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.bookings,
+                builder: (_, _) => const MyBookingsPage(),
+                routes: [
+                  GoRoute(
+                    path: ':bookingId',
+                    builder: (_, state) => BookingDetailPage(bookingId: int.parse(state.pathParameters['bookingId']!)),
+                    routes: [
+                      GoRoute(
+                        path: 'reschedule',
+                        builder: (_, state) => ReschedulePage(bookingId: int.parse(state.pathParameters['bookingId']!)),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.settings, builder: (_, _) => const SettingsPage())],
+          ),
         ],
       ),
 
       // Owner area.
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => _TabScaffold(shell: shell, tabs: [
-          (Icons.calendar_month_outlined, context.l10n.navOwnerBookings),
-          (Icons.store_outlined, context.l10n.navOwnerShop),
-          (Icons.settings_outlined, context.l10n.navSettings),
-        ]),
+        builder: (context, state, shell) => _TabScaffold(
+          shell: shell,
+          tabs: [
+            (Icons.calendar_month_outlined, context.l10n.navOwnerBookings),
+            (Icons.store_outlined, context.l10n.navOwnerShop),
+            (Icons.settings_outlined, context.l10n.navSettings),
+          ],
+        ),
         branches: [
-          StatefulShellBranch(routes: [
-            GoRoute(path: Routes.ownerBookings, builder: (_, _) => const OwnerBookingsPage()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: Routes.ownerShop,
-              builder: (_, _) => const OwnerShopPage(),
-              routes: [
-                GoRoute(path: 'hours', builder: (_, _) => const BusinessHoursPage()),
-                GoRoute(path: 'closed-dates', builder: (_, _) => const ClosedDatesPage()),
-              ],
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: Routes.ownerSettings, builder: (_, _) => const SettingsPage()),
-          ]),
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.ownerBookings, builder: (_, _) => const OwnerBookingsPage())],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.ownerShop,
+                builder: (_, _) => const OwnerShopPage(),
+                routes: [
+                  GoRoute(path: 'hours', builder: (_, _) => const BusinessHoursPage()),
+                  GoRoute(path: 'closed-dates', builder: (_, _) => const ClosedDatesPage()),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.ownerSettings, builder: (_, _) => const SettingsPage())],
+          ),
         ],
       ),
     ],

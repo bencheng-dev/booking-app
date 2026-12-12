@@ -22,7 +22,11 @@ class LocaleController extends Notifier<Locale?> {
   @override
   Locale? build() {
     final code = ref.watch(sharedPreferencesProvider).getString(_key);
-    return switch (code) { 'zh' => traditionalChinese, 'ja' => japanese, _ => null };
+    return switch (code) {
+      'zh' => traditionalChinese,
+      'ja' => japanese,
+      _ => null,
+    };
   }
 
   Future<void> set(Locale? locale) async {

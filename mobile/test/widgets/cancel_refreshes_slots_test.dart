@@ -26,27 +26,27 @@ void main() {
     final bookings = MockBookingRepository();
     final reminders = FakeReminderScheduler();
     final start = DateTime.now().toUtc().add(const Duration(days: 2));
-    final mine = booking(
-      start: start.toIso8601String(),
-      end: start.add(const Duration(hours: 1)).toIso8601String(),
-    );
+    final mine = booking(start: start.toIso8601String(), end: start.add(const Duration(hours: 1)).toIso8601String());
     when(() => bookings.get(1)).thenAnswer((_) async => mine);
     when(() => bookings.cancel(1)).thenAnswer((_) async => mine.copyWith(status: BookingStatus.cancelled));
-    when(() => shops.availability(1, any())).thenAnswer((_) async =>
-        const Availability(shopId: 1, date: '2026-12-15', timezone: 'Asia/Taipei', closed: false, slots: []));
+    when(() => shops.availability(1, any())).thenAnswer(
+      (_) async => const Availability(shopId: 1, date: '2026-12-15', timezone: 'Asia/Taipei', closed: false, slots: []),
+    );
 
     // The booking detail page, plus a slot picker standing in for the Shops tab that stays alive.
     await pumpApp(
       tester,
-      Column(children: [
-        const Expanded(child: BookingDetailPage(bookingId: 1)),
-        SizedBox(
-          height: 300,
-          child: Material(
-            child: SlotPicker(shopId: 1, timezone: 'Asia/Taipei', selected: null, onSelected: (_) {}),
+      Column(
+        children: [
+          const Expanded(child: BookingDetailPage(bookingId: 1)),
+          SizedBox(
+            height: 300,
+            child: Material(
+              child: SlotPicker(shopId: 1, timezone: 'Asia/Taipei', selected: null, onSelected: (_) {}),
+            ),
           ),
-        ),
-      ]),
+        ],
+      ),
       overrides: [
         shopRepositoryProvider.overrideWithValue(shops),
         bookingRepositoryProvider.overrideWithValue(bookings),

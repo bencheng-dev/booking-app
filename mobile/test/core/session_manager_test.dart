@@ -48,8 +48,7 @@ void main() {
   test('a rejected refresh token ends the session', () async {
     final manager = SessionManager(
       storage: storage,
-      refreshCall: (_) async =>
-          throw const ApiException(statusCode: 401, code: ErrorCodes.invalidRefreshToken),
+      refreshCall: (_) async => throw const ApiException(statusCode: 401, code: ErrorCodes.invalidRefreshToken),
     );
     await manager.restore();
     final changes = <AuthSession?>[];

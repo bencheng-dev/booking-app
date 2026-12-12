@@ -25,7 +25,11 @@ abstract interface class ReminderScheduler {
 final reminderSchedulerProvider = Provider<ReminderScheduler>((ref) => LocalReminderScheduler.instance);
 
 /// Which reminder times to schedule. Pure logic, so it is unit-tested without the plugin.
-Map<int, DateTime> plannedReminders(List<Booking> bookings, DateTime now, {Duration lead = AppConfig.reminderLeadTime}) {
+Map<int, DateTime> plannedReminders(
+  List<Booking> bookings,
+  DateTime now, {
+  Duration lead = AppConfig.reminderLeadTime,
+}) {
   return {
     for (final b in bookings)
       if (b.status == BookingStatus.confirmed && b.startAt.instant.subtract(lead).isAfter(now))
@@ -41,8 +45,12 @@ class LocalReminderScheduler implements ReminderScheduler {
   bool _ready = false;
 
   static const _details = NotificationDetails(
-    android: AndroidNotificationDetails('booking_reminders', 'Booking reminders',
-        importance: Importance.high, priority: Priority.high),
+    android: AndroidNotificationDetails(
+      'booking_reminders',
+      'Booking reminders',
+      importance: Importance.high,
+      priority: Priority.high,
+    ),
     iOS: DarwinNotificationDetails(),
   );
 
@@ -65,9 +73,11 @@ class LocalReminderScheduler implements ReminderScheduler {
   @override
   Future<void> requestPermission() async {
     if (!_ready) return;
-    await _plugin
-        .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()
-        ?.requestPermissions(alert: true, badge: true, sound: true);
+    await _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()?.requestPermissions(
+      alert: true,
+      badge: true,
+      sound: true,
+    );
     await _plugin
         .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
         ?.requestNotificationsPermission();

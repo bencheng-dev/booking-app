@@ -20,18 +20,18 @@ void main() {
   setUp(() => repo = MockShopRepository());
 
   Availability day({bool closed = false}) => Availability(
-        shopId: 1,
-        date: '2026-12-15',
-        timezone: 'Asia/Taipei',
-        closed: closed,
-        slots: closed
-            ? []
-            : [
-                slot('2026-12-15T09:00:00+08:00', '2026-12-15T10:00:00+08:00'),
-                slot('2026-12-15T10:00:00+08:00', '2026-12-15T11:00:00+08:00', available: false),
-                slot('2026-12-15T11:00:00+08:00', '2026-12-15T12:00:00+08:00'),
-              ],
-      );
+    shopId: 1,
+    date: '2026-12-15',
+    timezone: 'Asia/Taipei',
+    closed: closed,
+    slots: closed
+        ? []
+        : [
+            slot('2026-12-15T09:00:00+08:00', '2026-12-15T10:00:00+08:00'),
+            slot('2026-12-15T10:00:00+08:00', '2026-12-15T11:00:00+08:00', available: false),
+            slot('2026-12-15T11:00:00+08:00', '2026-12-15T12:00:00+08:00'),
+          ],
+  );
 
   testWidgets('taken slots are shown but cannot be selected', (tester) async {
     when(() => repo.availability(any(), any())).thenAnswer((_) async => day());

@@ -127,8 +127,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get validationPasswordLength => '密碼至少需要 8 個字元';
 
   @override
-  String get demoAccountsHint =>
-      'Demo 帳號（密碼都是 password123）\n顧客：customer@example.com\n店家：owner1@example.com';
+  String get demoAccountsHint => 'Demo 帳號（密碼都是 password123）\n顧客：customer@example.com\n店家：owner1@example.com';
 
   @override
   String get navShops => '店家';

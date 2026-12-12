@@ -22,14 +22,11 @@ void main() {
   });
 
   Future<void> pumpLogin(WidgetTester tester, {Locale locale = const Locale('zh')}) => pumpApp(
-        tester,
-        const LoginPage(),
-        locale: locale,
-        overrides: [
-          authRepositoryProvider.overrideWithValue(repo),
-          tokenStorageProvider.overrideWithValue(storage),
-        ],
-      );
+    tester,
+    const LoginPage(),
+    locale: locale,
+    overrides: [authRepositoryProvider.overrideWithValue(repo), tokenStorageProvider.overrideWithValue(storage)],
+  );
 
   testWidgets('empty fields show validation messages and no request is sent', (tester) async {
     await pumpLogin(tester);
@@ -42,8 +39,8 @@ void main() {
   });
 
   testWidgets('wrong password shows the translated error from the error code', (tester) async {
-    when(() => repo.login(any(), any())).thenThrow(
-        const ApiException(statusCode: 401, code: ErrorCodes.invalidCredentials));
+    when(() => repo.login(any(), any()))
+        .thenThrow(const ApiException(statusCode: 401, code: ErrorCodes.invalidCredentials));
     await pumpLogin(tester, locale: const Locale('ja'));
 
     await tester.enterText(find.byKey(const Key('login-email')), 'customer@example.com');

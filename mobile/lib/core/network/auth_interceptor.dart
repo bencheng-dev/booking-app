@@ -25,7 +25,8 @@ class AuthInterceptor extends Interceptor {
   @override
   Future<void> onError(DioException err, ErrorInterceptorHandler handler) async {
     final options = err.requestOptions;
-    final canRetry = err.response?.statusCode == 401 &&
+    final canRetry =
+        err.response?.statusCode == 401 &&
         options.extra[skipAuth] != true &&
         options.extra[_retried] != true &&
         _session.current != null;

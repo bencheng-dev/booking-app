@@ -127,8 +127,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get validationPasswordLength => 'パスワードは8文字以上にしてください';
 
   @override
-  String get demoAccountsHint =>
-      'デモアカウント（パスワードはすべて password123）\nお客様：customer.jp@example.com\n店舗：owner3@example.com';
+  String get demoAccountsHint => 'デモアカウント（パスワードはすべて password123）\nお客様：customer.jp@example.com\n店舗：owner3@example.com';
 
   @override
   String get navShops => '店舗';

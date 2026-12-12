@@ -34,11 +34,8 @@ abstract class ShopPage with _$ShopPage {
 /// One weekday's opening hours. dayOfWeek: 1 = Monday ... 7 = Sunday. Times are "HH:mm" or "HH:mm:ss".
 @freezed
 abstract class BusinessHour with _$BusinessHour {
-  const factory BusinessHour({
-    required int dayOfWeek,
-    required String openTime,
-    required String closeTime,
-  }) = _BusinessHour;
+  const factory BusinessHour({required int dayOfWeek, required String openTime, required String closeTime}) =
+      _BusinessHour;
 
   factory BusinessHour.fromJson(Map<String, dynamic> json) => _$BusinessHourFromJson(json);
 }

@@ -15,8 +15,5 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   await LocalReminderScheduler.instance.init();
 
-  runApp(ProviderScope(
-    overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
-    child: const BookingApp(),
-  ));
+  runApp(ProviderScope(overrides: [sharedPreferencesProvider.overrideWithValue(prefs)], child: const BookingApp()));
 }

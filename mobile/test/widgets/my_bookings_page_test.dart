@@ -27,10 +27,14 @@ void main() {
     when(() => repo.mine(BookingScope.upcoming)).thenAnswer((_) async => upcoming);
     when(() => repo.mine(BookingScope.past)).thenAnswer((_) async => []);
 
-    await pumpApp(tester, const MyBookingsPage(), overrides: [
-      bookingRepositoryProvider.overrideWithValue(repo),
-      reminderSchedulerProvider.overrideWithValue(reminders),
-    ]);
+    await pumpApp(
+      tester,
+      const MyBookingsPage(),
+      overrides: [
+        bookingRepositoryProvider.overrideWithValue(repo),
+        reminderSchedulerProvider.overrideWithValue(reminders),
+      ],
+    );
 
     expect(find.text('森日咖啡'), findsOneWidget);
     expect(find.text('青石髮藝'), findsOneWidget);
@@ -42,10 +46,14 @@ void main() {
     when(() => repo.mine(BookingScope.upcoming)).thenAnswer((_) async => []);
     when(() => repo.mine(BookingScope.past)).thenAnswer((_) async => []);
 
-    await pumpApp(tester, const MyBookingsPage(), overrides: [
-      bookingRepositoryProvider.overrideWithValue(repo),
-      reminderSchedulerProvider.overrideWithValue(reminders),
-    ]);
+    await pumpApp(
+      tester,
+      const MyBookingsPage(),
+      overrides: [
+        bookingRepositoryProvider.overrideWithValue(repo),
+        reminderSchedulerProvider.overrideWithValue(reminders),
+      ],
+    );
     expect(find.text(zh.noUpcomingBookings), findsOneWidget);
 
     await tester.tap(find.text(zh.past));
@@ -62,10 +70,14 @@ void main() {
     });
     when(() => repo.mine(BookingScope.past)).thenAnswer((_) async => []);
 
-    await pumpApp(tester, const MyBookingsPage(), overrides: [
-      bookingRepositoryProvider.overrideWithValue(repo),
-      reminderSchedulerProvider.overrideWithValue(reminders),
-    ]);
+    await pumpApp(
+      tester,
+      const MyBookingsPage(),
+      overrides: [
+        bookingRepositoryProvider.overrideWithValue(repo),
+        reminderSchedulerProvider.overrideWithValue(reminders),
+      ],
+    );
     expect(find.text(zh.errorUnknown), findsOneWidget);
 
     await tester.tap(find.text(zh.retry));

@@ -20,12 +20,19 @@ class MyBookingsPage extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.navBookings),
-          bottom: TabBar(tabs: [Tab(text: l10n.upcoming), Tab(text: l10n.past)]),
+          bottom: TabBar(
+            tabs: [
+              Tab(text: l10n.upcoming),
+              Tab(text: l10n.past),
+            ],
+          ),
         ),
-        body: TabBarView(children: [
-          _BookingList(scope: BookingScope.upcoming, emptyMessage: l10n.noUpcomingBookings),
-          _BookingList(scope: BookingScope.past, emptyMessage: l10n.noPastBookings),
-        ]),
+        body: TabBarView(
+          children: [
+            _BookingList(scope: BookingScope.upcoming, emptyMessage: l10n.noUpcomingBookings),
+            _BookingList(scope: BookingScope.past, emptyMessage: l10n.noPastBookings),
+          ],
+        ),
       ),
     );
   }
@@ -46,13 +53,13 @@ class _BookingList extends ConsumerWidget {
         value: bookings,
         onRetry: () => ref.invalidate(myBookingsProvider(scope)),
         data: (list) => list.isEmpty
-            ? ListView(children: [SizedBox(height: 300, child: EmptyView(message: emptyMessage))])
+            ? ListView(
+                children: [SizedBox(height: 300, child: EmptyView(message: emptyMessage))],
+              )
             : ListView.builder(
                 itemCount: list.length,
-                itemBuilder: (context, i) => BookingTile(
-                  booking: list[i],
-                  onTap: () => context.go('${Routes.bookings}/${list[i].id}'),
-                ),
+                itemBuilder: (context, i) =>
+                    BookingTile(booking: list[i], onTap: () => context.go('${Routes.bookings}/${list[i].id}')),
               ),
       ),
     );

@@ -7,12 +7,14 @@ import '../storage/token_storage.dart';
 import 'auth_interceptor.dart';
 import 'session_manager.dart';
 
-Dio _baseDio() => Dio(BaseOptions(
-      baseUrl: AppConfig.apiBaseUrl,
-      connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 15),
-      contentType: Headers.jsonContentType,
-    ));
+Dio _baseDio() => Dio(
+  BaseOptions(
+    baseUrl: AppConfig.apiBaseUrl,
+    connectTimeout: const Duration(seconds: 10),
+    receiveTimeout: const Duration(seconds: 15),
+    contentType: Headers.jsonContentType,
+  ),
+);
 
 final tokenStorageProvider = Provider<TokenStorage>((ref) => TokenStorage());
 

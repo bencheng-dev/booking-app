@@ -28,16 +28,18 @@ Future<void> pumpApp(
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
 
-  await tester.pumpWidget(ProviderScope(
-    overrides: [sharedPreferencesProvider.overrideWithValue(prefs), ...overrides],
-    retry: (_, _) => null, // fail immediately in tests instead of retrying
-    child: MaterialApp(
-      locale: locale,
-      supportedLocales: appSupportedLocales,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      home: child,
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs), ...overrides],
+      retry: (_, _) => null, // fail immediately in tests instead of retrying
+      child: MaterialApp(
+        locale: locale,
+        supportedLocales: appSupportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: child,
+      ),
     ),
-  ));
+  );
   await tester.pumpAndSettle();
 }
 

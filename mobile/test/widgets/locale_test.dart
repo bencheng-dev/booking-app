@@ -11,10 +11,15 @@ void main() {
 
   testWidgets('Flutter\'s built-in widgets use Traditional Chinese', (tester) async {
     late BuildContext ctx;
-    await pumpApp(tester, Builder(builder: (context) {
-      ctx = context;
-      return const SizedBox();
-    }));
+    await pumpApp(
+      tester,
+      Builder(
+        builder: (context) {
+          ctx = context;
+          return const SizedBox();
+        },
+      ),
+    );
 
     final material = MaterialLocalizations.of(ctx);
     expect(material.okButtonLabel, '確定', reason: 'Simplified would be 确定');
@@ -24,10 +29,16 @@ void main() {
 
   testWidgets('Japanese uses Japanese for both', (tester) async {
     late BuildContext ctx;
-    await pumpApp(tester, Builder(builder: (context) {
-      ctx = context;
-      return const SizedBox();
-    }), locale: japanese);
+    await pumpApp(
+      tester,
+      Builder(
+        builder: (context) {
+          ctx = context;
+          return const SizedBox();
+        },
+      ),
+      locale: japanese,
+    );
 
     expect(MaterialLocalizations.of(ctx).cancelButtonLabel, 'キャンセル');
     expect(ctx.l10n.navShops, '店舗');

@@ -38,9 +38,11 @@ class _ShopDetailPageState extends ConsumerState<ShopDetailPage> {
     if (slot == null) return;
     final l10n = context.l10n;
     final formats = Formats.of(context);
-    final ok = await confirmDialog(context,
-        title: l10n.bookingConfirmTitle,
-        message: l10n.bookingConfirmMessage(shop.name, formats.dateTime(slot.startAt.wallClock)));
+    final ok = await confirmDialog(
+      context,
+      title: l10n.bookingConfirmTitle,
+      message: l10n.bookingConfirmMessage(shop.name, formats.dateTime(slot.startAt.wallClock)),
+    );
     if (!ok || !mounted) return;
 
     setState(() => _submitting = true);
@@ -80,38 +82,49 @@ class _ShopDetailPageState extends ConsumerState<ShopDetailPage> {
       body: AsyncValueView(
         value: shop,
         onRetry: () => ref.invalidate(shopDetailProvider(widget.shopId)),
-        data: (shop) => ListView(padding: const EdgeInsets.all(16), children: [
-          if (shop.description.isNotEmpty) Text(shop.description),
-          const SizedBox(height: 12),
-          ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.place_outlined), title: Text(shop.address)),
-          ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.phone_outlined), title: Text(shop.phone)),
-          ExpansionTile(
-            tilePadding: EdgeInsets.zero,
-            leading: const Icon(Icons.schedule),
-            title: Text(l10n.businessHours),
-            children: [BusinessHoursTable(hours: shop.businessHours)],
-          ),
-          const Divider(height: 32),
-          SlotPicker(
-            shopId: shop.id,
-            timezone: shop.timezone,
-            selected: _selected,
-            onSelected: (slot) => setState(() => _selected = slot),
-          ),
-          const SizedBox(height: 16),
-          TextField(
-            controller: _note,
-            maxLength: 200,
-            decoration: InputDecoration(labelText: l10n.noteLabel, border: const OutlineInputBorder()),
-          ),
-          const SizedBox(height: 8),
-          FilledButton.icon(
-            key: const Key('book-button'),
-            onPressed: _selected == null || _submitting ? null : () => _book(shop),
-            icon: const Icon(Icons.event_available),
-            label: Text(l10n.bookButton),
-          ),
-        ]),
+        data: (shop) => ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            if (shop.description.isNotEmpty) Text(shop.description),
+            const SizedBox(height: 12),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.place_outlined),
+              title: Text(shop.address),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.phone_outlined),
+              title: Text(shop.phone),
+            ),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              leading: const Icon(Icons.schedule),
+              title: Text(l10n.businessHours),
+              children: [BusinessHoursTable(hours: shop.businessHours)],
+            ),
+            const Divider(height: 32),
+            SlotPicker(
+              shopId: shop.id,
+              timezone: shop.timezone,
+              selected: _selected,
+              onSelected: (slot) => setState(() => _selected = slot),
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: _note,
+              maxLength: 200,
+              decoration: InputDecoration(labelText: l10n.noteLabel, border: const OutlineInputBorder()),
+            ),
+            const SizedBox(height: 8),
+            FilledButton.icon(
+              key: const Key('book-button'),
+              onPressed: _selected == null || _submitting ? null : () => _book(shop),
+              icon: const Icon(Icons.event_available),
+              label: Text(l10n.bookButton),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -126,17 +139,23 @@ class BusinessHoursTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final formats = Formats.of(context);
     final byDay = {for (final h in hours) h.dayOfWeek: h};
-    return Column(children: [
-      for (var day = 1; day <= 7; day++)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Row(children: [
-            SizedBox(width: 120, child: Text(formats.weekday(day))),
-            Text(byDay[day] == null
-                ? context.l10n.closedDay
-                : '${Formats.hhmm(byDay[day]!.openTime)} – ${Formats.hhmm(byDay[day]!.closeTime)}'),
-          ]),
-        ),
-    ]);
+    return Column(
+      children: [
+        for (var day = 1; day <= 7; day++)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              children: [
+                SizedBox(width: 120, child: Text(formats.weekday(day))),
+                Text(
+                  byDay[day] == null
+                      ? context.l10n.closedDay
+                      : '${Formats.hhmm(byDay[day]!.openTime)} – ${Formats.hhmm(byDay[day]!.closeTime)}',
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
   }
 }

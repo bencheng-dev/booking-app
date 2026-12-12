@@ -9,14 +9,16 @@ void main() {
   final ja = lookupAppLocalizations(const Locale('ja'));
 
   test('reads the error code from a Problem Details response', () {
-    final e = ApiException.fromDio(DioException(
-      requestOptions: RequestOptions(),
-      response: Response(
+    final e = ApiException.fromDio(
+      DioException(
         requestOptions: RequestOptions(),
-        statusCode: 409,
-        data: {'status': 409, 'code': 'SLOT_ALREADY_BOOKED', 'detail': 'Someone has just booked this slot.'},
+        response: Response(
+          requestOptions: RequestOptions(),
+          statusCode: 409,
+          data: {'status': 409, 'code': 'SLOT_ALREADY_BOOKED', 'detail': 'Someone has just booked this slot.'},
+        ),
       ),
-    ));
+    );
 
     expect(e.statusCode, 409);
     expect(e.code, ErrorCodes.slotAlreadyBooked);
@@ -39,11 +41,20 @@ void main() {
 
   test('every code the backend can send has its own message', () {
     const codes = [
-      ErrorCodes.validationFailed, ErrorCodes.forbidden, ErrorCodes.emailAlreadyRegistered,
-      ErrorCodes.invalidCredentials, ErrorCodes.shopNotFound, ErrorCodes.shopAlreadyExists,
-      ErrorCodes.scheduleSettingsLocked, ErrorCodes.closedDateAlreadyExists, ErrorCodes.closedDateNotFound,
-      ErrorCodes.bookingNotFound, ErrorCodes.slotNotAvailable, ErrorCodes.slotAlreadyBooked,
-      ErrorCodes.bookingNotModifiable, ErrorCodes.concurrentModification,
+      ErrorCodes.validationFailed,
+      ErrorCodes.forbidden,
+      ErrorCodes.emailAlreadyRegistered,
+      ErrorCodes.invalidCredentials,
+      ErrorCodes.shopNotFound,
+      ErrorCodes.shopAlreadyExists,
+      ErrorCodes.scheduleSettingsLocked,
+      ErrorCodes.closedDateAlreadyExists,
+      ErrorCodes.closedDateNotFound,
+      ErrorCodes.bookingNotFound,
+      ErrorCodes.slotNotAvailable,
+      ErrorCodes.slotAlreadyBooked,
+      ErrorCodes.bookingNotModifiable,
+      ErrorCodes.concurrentModification,
     ];
     for (final code in codes) {
       expect(errorMessage(ja, ApiException(code: code)), isNot(ja.errorUnknown), reason: code);

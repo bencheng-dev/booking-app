@@ -60,24 +60,27 @@ class _ReschedulePageState extends ConsumerState<ReschedulePage> {
         data: (b) {
           final formats = Formats.of(context);
           final current = b.startAt.wallClock;
-          return ListView(padding: const EdgeInsets.all(16), children: [
-            Text(b.shopName, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 4),
-            Text('${l10n.currentBooking}: ${formats.dateTime(current)}'),
-            const Divider(height: 32),
-            SlotPicker(
-              shopId: b.shopId,
-              timezone: b.shopTimezone,
-              initialDate: DateTime(current.year, current.month, current.day),
-              selected: _selected,
-              onSelected: (slot) => setState(() => _selected = slot),
-            ),
-            const SizedBox(height: 24),
-            FilledButton(
-              onPressed: _selected == null || _submitting ? null : _submit,
-              child: Text(l10n.rescheduleButton),
-            ),
-          ]);
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              Text(b.shopName, style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 4),
+              Text('${l10n.currentBooking}: ${formats.dateTime(current)}'),
+              const Divider(height: 32),
+              SlotPicker(
+                shopId: b.shopId,
+                timezone: b.shopTimezone,
+                initialDate: DateTime(current.year, current.month, current.day),
+                selected: _selected,
+                onSelected: (slot) => setState(() => _selected = slot),
+              ),
+              const SizedBox(height: 24),
+              FilledButton(
+                onPressed: _selected == null || _submitting ? null : _submit,
+                child: Text(l10n.rescheduleButton),
+              ),
+            ],
+          );
         },
       ),
     );

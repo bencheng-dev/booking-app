@@ -30,13 +30,9 @@ class AuthController extends AsyncNotifier<AuthSession?> {
     required UserRole role,
     required String locale,
   }) async {
-    final session = await ref.read(authRepositoryProvider).register(
-          email: email.trim(),
-          password: password,
-          displayName: displayName.trim(),
-          role: role,
-          locale: locale,
-        );
+    final session = await ref
+        .read(authRepositoryProvider)
+        .register(email: email.trim(), password: password, displayName: displayName.trim(), role: role, locale: locale);
     await ref.read(sessionManagerProvider).save(session);
   }
 

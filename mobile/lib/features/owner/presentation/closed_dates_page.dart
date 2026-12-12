@@ -22,7 +22,10 @@ class ClosedDatesPage extends ConsumerWidget {
     if (date == null || !context.mounted) return;
 
     // null = the owner backed out; otherwise the (possibly empty) reason.
-    final reason = await showDialog<String>(context: context, builder: (_) => _ReasonDialog(date: date));
+    final reason = await showDialog<String>(
+      context: context,
+      builder: (_) => _ReasonDialog(date: date),
+    );
     if (reason == null) return;
     try {
       await ref.read(ownerRepositoryProvider).addClosedDate(date, reason);
@@ -48,26 +51,28 @@ class ClosedDatesPage extends ConsumerWidget {
         onRetry: () => ref.invalidate(closedDatesProvider),
         data: (list) => list.isEmpty
             ? EmptyView(message: l10n.noClosedDates, icon: Icons.event_available)
-            : ListView(children: [
-                for (final c in list)
-                  ListTile(
-                    leading: const Icon(Icons.event_busy),
-                    title: Text(Formats.of(context).date(parseApiDate(c.date))),
-                    subtitle: c.reason.isEmpty ? null : Text(c.reason),
-                    trailing: IconButton(
-                      tooltip: l10n.delete,
-                      icon: const Icon(Icons.delete_outline),
-                      onPressed: () async {
-                        try {
-                          await ref.read(ownerRepositoryProvider).removeClosedDate(c.date);
-                          ref.invalidate(closedDatesProvider);
-                        } on Object catch (e) {
-                          if (context.mounted) showMessage(context, errorMessage(l10n, e));
-                        }
-                      },
+            : ListView(
+                children: [
+                  for (final c in list)
+                    ListTile(
+                      leading: const Icon(Icons.event_busy),
+                      title: Text(Formats.of(context).date(parseApiDate(c.date))),
+                      subtitle: c.reason.isEmpty ? null : Text(c.reason),
+                      trailing: IconButton(
+                        tooltip: l10n.delete,
+                        icon: const Icon(Icons.delete_outline),
+                        onPressed: () async {
+                          try {
+                            await ref.read(ownerRepositoryProvider).removeClosedDate(c.date);
+                            ref.invalidate(closedDatesProvider);
+                          } on Object catch (e) {
+                            if (context.mounted) showMessage(context, errorMessage(l10n, e));
+                          }
+                        },
+                      ),
                     ),
-                  ),
-              ]),
+                ],
+              ),
       ),
     );
   }

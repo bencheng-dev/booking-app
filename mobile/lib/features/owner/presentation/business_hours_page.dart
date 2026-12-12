@@ -51,10 +51,10 @@ class _BusinessHoursEditorState extends ConsumerState<BusinessHoursEditor> {
       ? _DayHours(open: false, from: const TimeOfDay(hour: 10, minute: 0), to: const TimeOfDay(hour: 18, minute: 0))
       : _DayHours(open: true, from: _parse(h.openTime), to: _parse(h.closeTime));
 
-  static TimeOfDay _parse(String v) => TimeOfDay(hour: int.parse(v.substring(0, 2)), minute: int.parse(v.substring(3, 5)));
+  static TimeOfDay _parse(String v) =>
+      TimeOfDay(hour: int.parse(v.substring(0, 2)), minute: int.parse(v.substring(3, 5)));
 
-  static String _format(TimeOfDay t) =>
-      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+  static String _format(TimeOfDay t) => '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
   static int _minutes(TimeOfDay t) => t.hour * 60 + t.minute;
 
@@ -91,28 +91,33 @@ class _BusinessHoursEditorState extends ConsumerState<BusinessHoursEditor> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final formats = Formats.of(context);
-    return ListView(padding: const EdgeInsets.all(16), children: [
-      Text(l10n.businessHoursHint, style: Theme.of(context).textTheme.bodySmall),
-      const SizedBox(height: 8),
-      for (final MapEntry(key: day, value: hours) in _days.entries)
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            child: Row(children: [
-              SizedBox(width: 90, child: Text(formats.weekday(day))),
-              Switch(value: hours.open, onChanged: (v) => setState(() => hours.open = v)),
-              const Spacer(),
-              if (hours.open) ...[
-                TextButton(onPressed: () => _pick(hours, start: true), child: Text(_format(hours.from))),
-                const Text('–'),
-                TextButton(onPressed: () => _pick(hours, start: false), child: Text(_format(hours.to))),
-              ] else
-                Text(l10n.closedDay),
-            ]),
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Text(l10n.businessHoursHint, style: Theme.of(context).textTheme.bodySmall),
+        const SizedBox(height: 8),
+        for (final MapEntry(key: day, value: hours) in _days.entries)
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              child: Row(
+                children: [
+                  SizedBox(width: 90, child: Text(formats.weekday(day))),
+                  Switch(value: hours.open, onChanged: (v) => setState(() => hours.open = v)),
+                  const Spacer(),
+                  if (hours.open) ...[
+                    TextButton(onPressed: () => _pick(hours, start: true), child: Text(_format(hours.from))),
+                    const Text('–'),
+                    TextButton(onPressed: () => _pick(hours, start: false), child: Text(_format(hours.to))),
+                  ] else
+                    Text(l10n.closedDay),
+                ],
+              ),
+            ),
           ),
-        ),
-      const SizedBox(height: 16),
-      FilledButton(onPressed: _saving ? null : _save, child: Text(l10n.save)),
-    ]);
+        const SizedBox(height: 16),
+        FilledButton(onPressed: _saving ? null : _save, child: Text(l10n.save)),
+      ],
+    );
   }
 }

@@ -38,47 +38,54 @@ class _ShopListPageState extends ConsumerState<ShopListPage> {
     final shops = ref.watch(shopSearchProvider(_keyword));
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navShops)),
-      body: Column(children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-          child: TextField(
-            decoration: InputDecoration(
-              hintText: l10n.searchHint,
-              prefixIcon: const Icon(Icons.search),
-              border: const OutlineInputBorder(),
-            ),
-            onChanged: _onSearchChanged,
-          ),
-        ),
-        Expanded(
-          child: RefreshIndicator(
-            onRefresh: () => ref.refresh(shopSearchProvider(_keyword).future),
-            child: AsyncValueView(
-              value: shops,
-              onRetry: () => ref.invalidate(shopSearchProvider(_keyword)),
-              data: (page) => page.items.isEmpty
-                  ? ListView(children: [SizedBox(height: 300, child: EmptyView(message: l10n.noShops))])
-                  : ListView.builder(
-                      itemCount: page.items.length,
-                      itemBuilder: (context, i) {
-                        final shop = page.items[i];
-                        return Card(
-                          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                          child: ListTile(
-                            title: Text(shop.name),
-                            subtitle: Text('${shop.address}\n${shop.description}', maxLines: 3,
-                                overflow: TextOverflow.ellipsis),
-                            isThreeLine: true,
-                            trailing: const Icon(Icons.chevron_right),
-                            onTap: () => context.go('${Routes.shops}/${shop.id}'),
-                          ),
-                        );
-                      },
-                    ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            child: TextField(
+              decoration: InputDecoration(
+                hintText: l10n.searchHint,
+                prefixIcon: const Icon(Icons.search),
+                border: const OutlineInputBorder(),
+              ),
+              onChanged: _onSearchChanged,
             ),
           ),
-        ),
-      ]),
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: () => ref.refresh(shopSearchProvider(_keyword).future),
+              child: AsyncValueView(
+                value: shops,
+                onRetry: () => ref.invalidate(shopSearchProvider(_keyword)),
+                data: (page) => page.items.isEmpty
+                    ? ListView(
+                        children: [SizedBox(height: 300, child: EmptyView(message: l10n.noShops))],
+                      )
+                    : ListView.builder(
+                        itemCount: page.items.length,
+                        itemBuilder: (context, i) {
+                          final shop = page.items[i];
+                          return Card(
+                            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                            child: ListTile(
+                              title: Text(shop.name),
+                              subtitle: Text(
+                                '${shop.address}\n${shop.description}',
+                                maxLines: 3,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              isThreeLine: true,
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: () => context.go('${Routes.shops}/${shop.id}'),
+                            ),
+                          );
+                        },
+                      ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

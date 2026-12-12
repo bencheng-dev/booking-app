@@ -22,12 +22,18 @@ class BookingTile extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: ListTile(
         onTap: onTap,
-        title: Text(showCustomer ? booking.customerName : booking.shopName,
-            style: cancelled ? const TextStyle(decoration: TextDecoration.lineThrough) : null),
-        subtitle: Text([
-          showCustomer ? '${formats.time(start)} – ${formats.time(end)}' : '${formats.date(start)}  ${formats.time(start)}',
-          if (booking.note.isNotEmpty) booking.note,
-        ].join('\n')),
+        title: Text(
+          showCustomer ? booking.customerName : booking.shopName,
+          style: cancelled ? const TextStyle(decoration: TextDecoration.lineThrough) : null,
+        ),
+        subtitle: Text(
+          [
+            showCustomer
+                ? '${formats.time(start)} – ${formats.time(end)}'
+                : '${formats.date(start)}  ${formats.time(start)}',
+            if (booking.note.isNotEmpty) booking.note,
+          ].join('\n'),
+        ),
         isThreeLine: booking.note.isNotEmpty,
         trailing: trailing ?? StatusChip(status: booking.status),
       ),

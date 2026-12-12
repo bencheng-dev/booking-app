@@ -26,11 +26,8 @@ abstract class User with _$User {
 /// What the app keeps after logging in. It matches the backend's token response, so it can be stored as is.
 @freezed
 abstract class AuthSession with _$AuthSession {
-  const factory AuthSession({
-    required String accessToken,
-    required String refreshToken,
-    required User user,
-  }) = _AuthSession;
+  const factory AuthSession({required String accessToken, required String refreshToken, required User user}) =
+      _AuthSession;
 
   factory AuthSession.fromJson(Map<String, dynamic> json) => _$AuthSessionFromJson(json);
 }

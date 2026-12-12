@@ -50,56 +50,56 @@ class _SlotPickerState extends ConsumerState<SlotPicker> {
     final formats = Formats.of(context);
     final availability = ref.watch(availabilityProvider((shopId: widget.shopId, date: _date)));
 
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(l10n.chooseDate, style: Theme.of(context).textTheme.titleMedium),
-      const SizedBox(height: 8),
-      SizedBox(
-        height: 44,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          itemCount: widget.days,
-          separatorBuilder: (_, _) => const SizedBox(width: 8),
-          itemBuilder: (context, i) {
-            final day = DateTime(_firstDay.year, _firstDay.month, _firstDay.day + i);
-            return ChoiceChip(
-              key: Key('date-${formatApiDate(day)}'),
-              label: Text(formats.shortDate(day)),
-              selected: DateUtils.isSameDay(day, _date),
-              onSelected: (_) => _selectDate(day),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l10n.chooseDate, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 44,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: widget.days,
+            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            itemBuilder: (context, i) {
+              final day = DateTime(_firstDay.year, _firstDay.month, _firstDay.day + i);
+              return ChoiceChip(
+                key: Key('date-${formatApiDate(day)}'),
+                label: Text(formats.shortDate(day)),
+                selected: DateUtils.isSameDay(day, _date),
+                onSelected: (_) => _selectDate(day),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 16),
+        Text(l10n.chooseTime, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 8),
+        AsyncValueView(
+          value: availability,
+          onRetry: () => ref.invalidate(availabilityProvider((shopId: widget.shopId, date: _date))),
+          data: (day) {
+            if (day.closed || day.slots.isEmpty) {
+              return Padding(padding: const EdgeInsets.symmetric(vertical: 16), child: Text(l10n.noSlotsOnDate));
+            }
+            return Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final slot in day.slots)
+                  ChoiceChip(
+                    key: Key('slot-${formats.time(slot.startAt.wallClock)}'),
+                    label: Text(formats.time(slot.startAt.wallClock)),
+                    selected: widget.selected?.startAt == slot.startAt,
+                    onSelected: slot.available ? (_) => widget.onSelected(slot) : null,
+                  ),
+              ],
             );
           },
         ),
-      ),
-      const SizedBox(height: 16),
-      Text(l10n.chooseTime, style: Theme.of(context).textTheme.titleMedium),
-      const SizedBox(height: 8),
-      AsyncValueView(
-        value: availability,
-        onRetry: () => ref.invalidate(availabilityProvider((shopId: widget.shopId, date: _date))),
-        data: (day) {
-          if (day.closed || day.slots.isEmpty) {
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              child: Text(l10n.noSlotsOnDate),
-            );
-          }
-          return Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final slot in day.slots)
-                ChoiceChip(
-                  key: Key('slot-${formats.time(slot.startAt.wallClock)}'),
-                  label: Text(formats.time(slot.startAt.wallClock)),
-                  selected: widget.selected?.startAt == slot.startAt,
-                  onSelected: slot.available ? (_) => widget.onSelected(slot) : null,
-                ),
-            ],
-          );
-        },
-      ),
-      const SizedBox(height: 8),
-      Text(l10n.shopLocalTimeNote(widget.timezone), style: Theme.of(context).textTheme.bodySmall),
-    ]);
+        const SizedBox(height: 8),
+        Text(l10n.shopLocalTimeNote(widget.timezone), style: Theme.of(context).textTheme.bodySmall),
+      ],
+    );
   }
 }

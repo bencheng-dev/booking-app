@@ -25,11 +25,13 @@ class _BookingDetailPageState extends ConsumerState<BookingDetailPage> {
 
   Future<void> _cancel() async {
     final l10n = context.l10n;
-    final ok = await confirmDialog(context,
-        title: l10n.cancelBooking,
-        message: l10n.cancelBookingConfirm,
-        confirmLabel: l10n.confirmCancelBooking,
-        dismissLabel: l10n.keepBooking);
+    final ok = await confirmDialog(
+      context,
+      title: l10n.cancelBooking,
+      message: l10n.cancelBookingConfirm,
+      confirmLabel: l10n.confirmCancelBooking,
+      dismissLabel: l10n.keepBooking,
+    );
     if (!ok) return;
     setState(() => _busy = true);
     try {
@@ -56,44 +58,49 @@ class _BookingDetailPageState extends ConsumerState<BookingDetailPage> {
         data: (b) {
           final formats = Formats.of(context);
           final canModify = b.isModifiable(DateTime.now());
-          return ListView(padding: const EdgeInsets.all(16), children: [
-            Row(children: [
-              Expanded(child: Text(b.shopName, style: Theme.of(context).textTheme.headlineSmall)),
-              StatusChip(status: b.status),
-            ]),
-            const SizedBox(height: 16),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.event),
-              title: Text(formats.date(b.startAt.wallClock)),
-              subtitle: Text('${formats.time(b.startAt.wallClock)} – ${formats.time(b.endAt.wallClock)}'),
-            ),
-            if (b.note.isNotEmpty)
-              ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.notes), title: Text(b.note)),
-            if (b.cancelledBy != null)
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              Row(
+                children: [
+                  Expanded(child: Text(b.shopName, style: Theme.of(context).textTheme.headlineSmall)),
+                  StatusChip(status: b.status),
+                ],
+              ),
+              const SizedBox(height: 16),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.info_outline),
-                title: Text(b.cancelledBy == CancelledBy.owner ? l10n.cancelledByOwner : l10n.cancelledByCustomer),
+                leading: const Icon(Icons.event),
+                title: Text(formats.date(b.startAt.wallClock)),
+                subtitle: Text('${formats.time(b.startAt.wallClock)} – ${formats.time(b.endAt.wallClock)}'),
               ),
-            Text(l10n.shopLocalTimeNote(b.shopTimezone), style: Theme.of(context).textTheme.bodySmall),
-            if (canModify) ...[
-              const SizedBox(height: 24),
-              FilledButton.tonalIcon(
-                onPressed: _busy ? null : () => context.go('${Routes.bookings}/${b.id}/reschedule'),
-                icon: const Icon(Icons.edit_calendar),
-                label: Text(l10n.reschedule),
-              ),
-              const SizedBox(height: 8),
-              OutlinedButton.icon(
-                key: const Key('cancel-booking'),
-                onPressed: _busy ? null : _cancel,
-                icon: const Icon(Icons.cancel_outlined),
-                label: Text(l10n.cancelBooking),
-                style: OutlinedButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
-              ),
+              if (b.note.isNotEmpty)
+                ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.notes), title: Text(b.note)),
+              if (b.cancelledBy != null)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.info_outline),
+                  title: Text(b.cancelledBy == CancelledBy.owner ? l10n.cancelledByOwner : l10n.cancelledByCustomer),
+                ),
+              Text(l10n.shopLocalTimeNote(b.shopTimezone), style: Theme.of(context).textTheme.bodySmall),
+              if (canModify) ...[
+                const SizedBox(height: 24),
+                FilledButton.tonalIcon(
+                  onPressed: _busy ? null : () => context.go('${Routes.bookings}/${b.id}/reschedule'),
+                  icon: const Icon(Icons.edit_calendar),
+                  label: Text(l10n.reschedule),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  key: const Key('cancel-booking'),
+                  onPressed: _busy ? null : _cancel,
+                  icon: const Icon(Icons.cancel_outlined),
+                  label: Text(l10n.cancelBooking),
+                  style: OutlinedButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
+                ),
+              ],
             ],
-          ]);
+          );
         },
       ),
     );
