@@ -46,3 +46,11 @@ dependencies {
 tasks.withType<Test> {
     useJUnitPlatform()
 }
+
+// A fixed jar name keeps the Dockerfile simple. The extra "-plain" jar is not needed.
+tasks.bootJar {
+    archiveFileName = "application.jar"
+}
+tasks.jar {
+    enabled = false
+}

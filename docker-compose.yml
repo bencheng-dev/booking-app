@@ -1,0 +1,57 @@
+# One command starts the database and the backend:
+#   docker compose up --build
+# Then open http://localhost:8080/swagger-ui.html
+#
+# Settings come from a .env file next to this file (copy .env.example). Every value has a
+# development default, so it also runs with no .env at all.
+
+name: booking-app
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: booking
+      POSTGRES_USER: ${DB_USERNAME:-booking}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-booking}
+    ports:
+      # Bound to 127.0.0.1 so only this computer can reach the database (for DB tools),
+      # not other machines on the network.
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      # A named volume keeps the data when containers are removed and recreated.
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # "Healthy" only once PostgreSQL actually accepts connections, not just when the container started.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        # Wait for the healthcheck above. Otherwise the backend could start first, fail to connect, and exit.
+        condition: service_healthy
+    environment:
+      # Inside the compose network, the database's host name is its service name: "db".
+      DB_URL: jdbc:postgresql://db:5432/booking
+      DB_USERNAME: ${DB_USERNAME:-booking}
+      DB_PASSWORD: ${DB_PASSWORD:-booking}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-please-change-me-0123456789}
+      # "demo" loads the fictional shops and accounts. Set it to "default" for an empty database.
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-demo}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  db-data:

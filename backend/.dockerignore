@@ -1,0 +1,7 @@
+# Only send what the image build needs. Local build output would bloat the
+# build context and could leak stale files into the image.
+build/
+.gradle/
+.idea/
+*.iml
+.DS_Store
