@@ -47,8 +47,9 @@
 ## 系統架構
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph App["Flutter App（iOS / Android）"]
+        direction LR
         UI["畫面<br/>presentation"] --> State["狀態管理<br/>Riverpod"]
         State --> Repo["Repository<br/>data"]
         Repo --> Http["Dio + AuthInterceptor<br/>自動換發 token"]
@@ -58,6 +59,7 @@ flowchart LR
 
     subgraph Docker["Docker Compose"]
         subgraph Backend["Spring Boot 後端"]
+            direction LR
             Ctl["Controller<br/>REST API"] --> Svc["Service<br/>商業邏輯・交易"]
             Svc --> Jpa["Repository<br/>JPA"]
             Sec["Spring Security<br/>JWT 驗證"] --> Ctl
@@ -65,8 +67,8 @@ flowchart LR
         DB[("PostgreSQL<br/>唯一約束防重複預約")]
     end
 
-    Http -- "HTTPS / JSON" --> Sec
-    Jpa --> DB
+    App -- "HTTPS / JSON" --> Backend
+    Backend --> DB
     Repo -.-> Secure
     State -.-> Notify
 ```
