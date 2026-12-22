@@ -1,5 +1,7 @@
 # 上線前調整清單
 
+**繁體中文** | [日本語](production-checklist.ja.md)
+
 這個專案目前的設定是為了**本機開發與展示**。正式上線前要調整的項目整理如下，分成「一定要改」與「建議加上」，最後列出已經為上線準備好的設計。
 
 ---
@@ -44,7 +46,7 @@
 
 ### 5. App 上架準備
 
-- [ ] App 識別碼：目前是 `com.portfolio.bookingApp`，改成自己的網域格式。
+- [ ] App 識別碼：目前 iOS 是 `com.portfolio.bookingApp`、Android 是 `com.portfolio.booking_app`，改成自己的網域格式。
 - [ ] 開發者帳號：Apple Developer Program（年費）、Google Play Console（一次性費用）。
 - [ ] 正式版簽章：iOS 憑證與描述檔、Android 上傳金鑰。金鑰不可放進 git。
 - [ ] App 圖示與啟動畫面。
